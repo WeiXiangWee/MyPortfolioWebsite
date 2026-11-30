@@ -198,7 +198,7 @@ export const projects = [
 ];
 
 // Categories for the filter bar under the Certifications heading (only used ones show up).
-export const certificationCategories = ["Web development", "Python", "DevOps", "Networking & IT", "Design"];
+export const certificationCategories = ["Awards", "Web development", "Python", "DevOps", "Networking & IT", "Design"];
 
 // Certifications from LinkedIn Learning and Cisco Networking Academy, shown newest first. Each one:
 //   name, issuer, iso (completion date as YYYY-MM-DD, used for sorting), date (shown on the card),
@@ -266,15 +266,57 @@ const netAcadCerts = [
   ciscoNetAcad({ id: "computer-hardware-basics", iso: "2025-04-27", name: "Computer Hardware Basics", date: "Apr 2025", completed: "27 April 2025", hours: 6, instructor: "Ivan Wee", skills: ["Personal Computers", "Laptops", "Mobile Devices", "Device Maintenance"], categories: ["Networking & IT"], certId: "9588c0ba-aa42-47ab-9c19-519711600026" }),
 ];
 
-export const certifications = [...linkedInCerts, ...netAcadCerts].sort((a, b) => b.iso.localeCompare(a.iso));
+// Academic awards from Republic Polytechnic (School of Infocomm)
+const rollOfHonour = ({ id, iso, ay, semester, date, awarded }) => ({
+  id,
+  name: `Director's Roll of Honour · AY${ay} Semester ${semester}`,
+  issuer: "Republic Polytechnic, School of Infocomm",
+  iso,
+  date,
+  dateLabel: "Awarded",
+  completed: awarded,
+  length: "",
+  instructor: "",
+  skills: [],
+  categories: ["Awards"],
+  link: "",
+  credentialId: "",
+  images: [
+    {
+      src: `/certs/${id}.jpg`,
+      focus: "center 52%", // the gallery card shows the name and award, not the logo
+      caption: `Academic Award: Director's Roll of Honour, AY${ay} Semester ${semester}`,
+      alt: `Republic Polytechnic Academic Award certifying that Wee Wei Xiang has been inducted into the Director's Roll of Honour for Academic Year ${ay} Semester ${semester} in the Diploma in Information Technology`,
+    },
+  ],
+});
+const awards = [
+  rollOfHonour({ id: "roll-of-honour-ay2026-s1", iso: "2026-09-29", ay: 2026, semester: 1, date: "Sep 2026", awarded: "29 September 2026" }),
+  rollOfHonour({ id: "roll-of-honour-ay2025-s2", iso: "2026-04-08", ay: 2025, semester: 2, date: "Apr 2026", awarded: "8 April 2026" }),
+  rollOfHonour({ id: "roll-of-honour-ay2025-s1", iso: "2025-09-30", ay: 2025, semester: 1, date: "Sep 2025", awarded: "30 September 2025" }),
+];
 
-export const community = [1, 2, 3].map((n) => ({
-  id: `community-${n}`,
-  activity: "[ACTIVITY]",
-  role: "[ROLE]",
-  date: "[DATE]",
-  description: "[WHAT YOU DID]",
-}));
+export const certifications = [...awards, ...linkedInCerts, ...netAcadCerts].sort((a, b) => b.iso.localeCompare(a.iso));
+
+// Community work, newest first. Each one: name, organisation, date, role, description,
+// images (carousel pictures { src, alt, caption }; the first is the gallery card picture).
+export const community = [
+  {
+    id: "bethel-community-service",
+    name: "Bethel Community Service: Residents' Outreach",
+    organisation: "Bethel Community Service",
+    date: "10 Feb 2026",
+    role: "Volunteer",
+    description:
+      "We walked around the estate handing out flyers to tell residents about our initiatives and invite them to free drinks. After inviting residents, we returned to the free drinks area to sit and chat with everyone who came by.",
+    images: [
+      { src: "/community/bethel-team-flyers.jpg", caption: "Our outreach team with the flyers", alt: "Wee Wei Xiang with two fellow volunteers holding flyers in front of an HDB block" },
+      { src: "/community/bethel-inviting-resident.jpg", caption: "Inviting a resident to the drinks session", alt: "Wee Wei Xiang and a volunteer talking with a resident in the estate and handing her a flyer" },
+      { src: "/community/bethel-sharing-initiatives.jpg", caption: "Sharing our initiatives", alt: "Wee Wei Xiang and a volunteer showing a flyer to a resident under a sheltered walkway" },
+      { src: "/community/bethel-chat-with-residents.jpg", caption: "Chatting with residents over free drinks", alt: "Volunteers sitting with elderly residents at tables with drinks and snacks in a void deck" },
+    ],
+  },
+];
 
 // Hidden terminal (Konami code: ↑ ↑ ↓ ↓ ← → ← → B A). Exact surprise: [TBD by wx]
 export const easterEgg = {

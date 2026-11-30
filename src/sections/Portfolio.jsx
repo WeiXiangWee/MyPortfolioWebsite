@@ -321,7 +321,16 @@ function Certifications() {
  */
 function CertCover({ c }) {
   const first = c.images?.[0];
-  if (first) return <img className="project__shot" src={first.src} alt={first.alt} loading="lazy" />;
+  if (first)
+    return (
+      <img
+        className="project__shot"
+        src={first.src}
+        alt={first.alt}
+        loading="lazy"
+        style={first.focus ? { objectPosition: first.focus } : undefined}
+      />
+    );
   return (
     <div className="project__shot cert-cover" aria-hidden="true">
       <span className="cert-cover__label">Certificate of completion</span>
@@ -361,7 +370,7 @@ function CertDetail({ item: c }) {
           <dd>
             <Txt>{c.issuer}</Txt>
           </dd>
-          <dt>Completed</dt>
+          <dt>{c.dateLabel ?? 'Completed'}</dt>
           <dd>
             <Txt>{c.completed ?? c.date}</Txt>
           </dd>
@@ -402,28 +411,51 @@ function Community() {
         <h3>Community work</h3>
         <p>Notes pinned to the corkboard.</p>
       </div>
-      <ul className="bento">
-        {community.map((c, i) => (
-          <Reveal as="li" key={c.id} className="tile" index={i}>
-            <h4>
-              <Txt>{c.activity}</Txt>
-            </h4>
-            <dl className="facts">
-              <dt>Role</dt>
-              <dd>
-                <Txt>{c.role}</Txt>
-              </dd>
-              <dt>Date</dt>
-              <dd>
-                <Txt>{c.date}</Txt>
-              </dd>
-            </dl>
-            <p>
-              <Txt>{c.description}</Txt>
-            </p>
-          </Reveal>
-        ))}
-      </ul>
+      <Showcase
+        items={community}
+        categories={[]}
+        plural="activities"
+        openKey="activity"
+        moreLabel="View activity →"
+        Card={CommunityCard}
+        Detail={CommunityDetail}
+      />
+    </>
+  );
+}
+
+function CommunityCard({ item }) {
+  return (
+    <>
+      <ProjectShot p={item} />
+      <ItemHead item={item} />
+    </>
+  );
+}
+
+function CommunityDetail({ item: c }) {
+  return (
+    <>
+      {c.images?.length ? <ImageCarousel images={c.images} label={c.name} /> : <ProjectShot p={c} />}
+      <div className="project-detail__body">
+        <div data-detail-head tabIndex={-1} className="project-detail__head">
+          <ItemHead item={c} />
+        </div>
+        <dl className="facts">
+          <dt>Organisation</dt>
+          <dd>
+            <Txt>{c.organisation}</Txt>
+          </dd>
+          <dt>My role</dt>
+          <dd>
+            <Txt>{c.role}</Txt>
+          </dd>
+          <dt>What we did</dt>
+          <dd>
+            <Txt>{c.description}</Txt>
+          </dd>
+        </dl>
+      </div>
     </>
   );
 }
