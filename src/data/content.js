@@ -30,9 +30,9 @@ export const profile = {
 };
 
 export const contact = {
-  email: "[EMAIL]",
-  linkedin: "[LINKEDIN URL]",
-  github: "[GITHUB URL]",
+  email: "wweixiang01@gmail.com",
+  linkedin: "https://www.linkedin.com/in/weixiangwee/",
+  github: "https://github.com/WeiXiangWee",
 };
 
 // Lines typed on the monitor when the site opens
