@@ -6,19 +6,24 @@
 
 export const profile = {
   name: "wx",
+  fullName: "Wee Wei Xiang",
   role: "Full-Stack Developer",
   school: "Year 2 student at Republic Polytechnic",
   oneLiner:
     "A full-stack developer who connects design, code and deployment, turning rough ideas into working products.",
-  story: "[YOUR STORY]",
-  interests: "[YOUR INTERESTS]",
-  avatar: "[PHOTO OR PIXEL AVATAR]", // later: an image path like '/avatar.png'
+  story:
+    "My love for tech started with a PSP my dad gave me. Playing Monster Hunter on that little screen made me curious about games and the technology behind them, and that curiosity has stayed with me ever since. I chose the Diploma in IT at Republic Polytechnic because of its modern way of teaching, like learning to work alongside AI, which fits where the industry is heading. What I enjoy most is building websites that solve real problems and look good while doing it. Seeing something come together, working and looking right, gives me a real sense of achievement. This portfolio is the project I'm proudest of: finding my own style was the hardest part, but with plenty of research it came together. My goal is to become a full-stack developer.",
+  interests:
+    "Away from the screen, you'll usually find me on the badminton court. I still play Monster Hunter, the series I started with on the PSP, and now Monster Hunter Wilds; I enjoy challenging games that reward patience and practice. I almost always have music on too, mostly The Weeknd, NIKI and SZA.",
+  avatar: "/about/wee-wei-xiang.jpg",
+  avatarAlt: "Wee Wei Xiang, wearing glasses and a grey knit shirt, taking a mirror selfie",
   areas: [
     "Web development",
+    "Mobile app development",
     "DevOps",
-    "Data analytics",
-    "AI / automation",
-    "Design",
+    "Databases & SQL",
+    "Networking & security",
+    "UI/UX design",
   ],
   // Public copy of the resume (no phone number). The full version stays offline for applications.
   resumeUrl: "/Wee-Wei-Xiang-Resume.pdf",
@@ -39,9 +44,16 @@ export const monitorIntro = [
 ];
 
 export const skills = {
-  stack: ["React", "JavaScript", "CSS", "React Native", "[MORE SKILLS]"],
-  // One tile per area from the brief. Add your real tools for each.
-  byArea: profile.areas.map((area) => ({ area, items: ["[MORE SKILLS]"] })),
+  stack: ["JavaScript", "Python", "React", "Node.js", "MySQL", "Docker"],
+  // One tile per area of study, with the tools used for it
+  byArea: [
+    { area: "Web development", items: ["React", "Vite", "Node.js", "Express", "EJS", "Bootstrap", "HTML & CSS"] },
+    { area: "Mobile app development", items: ["React Native", "Expo"] },
+    { area: "DevOps", items: ["Docker", "Docker Compose", "Jenkins", "Ansible", "Trivy", "AWS EC2", "Git & GitHub"] },
+    { area: "Databases & SQL", items: ["MySQL", "AWS RDS"] },
+    { area: "Networking & security", items: ["Networking basics", "IPv4", "Cisco DevNet"] },
+    { area: "UI/UX design", items: ["Figma", "Photoshop", "Illustrator"] },
+  ],
 };
 
 // Categories for the filter bar under the Projects heading, in the order they appear.

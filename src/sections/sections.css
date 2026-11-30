@@ -214,6 +214,27 @@
   border: var(--border-thin) solid var(--color-line);
 }
 
+/* ---------- About ---------- */
+.about__figure {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+.about__name {
+  font-family: var(--font-pixel);
+  font-size: var(--pixel-xs);
+  line-height: var(--leading-pixel);
+  text-align: center;
+  color: var(--color-accent);
+}
+.about__photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border: var(--border-thin) solid var(--color-line);
+}
+
 /* ---------- Contact ---------- */
 .contact-link {
   font-size: var(--text-base);

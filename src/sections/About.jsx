@@ -21,7 +21,10 @@ export function About() {
               {profile.avatar}
             </div>
           ) : (
-            <img src={profile.avatar} alt={`Portrait of ${profile.name}`} style={{ width: '100%', imageRendering: 'pixelated' }} />
+            <figure className="about__figure">
+              <img className="about__photo" src={profile.avatar} alt={profile.avatarAlt ?? `Portrait of ${profile.name}`} />
+              <figcaption className="about__name">{profile.fullName ?? profile.name}</figcaption>
+            </figure>
           )}
         </Reveal>
 
