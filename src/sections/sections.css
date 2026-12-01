@@ -288,3 +288,22 @@
   outline: var(--focus-ring);
   outline-offset: 4px;
 }
+
+/* ---------- Phones ---------- */
+@media (max-width: 720px) {
+  /* three tabs don't fit side by side: let the row scroll sideways */
+  .tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tabs__tab {
+    flex: none;
+    padding: var(--space-2) var(--space-3);
+  }
+  .projects-gallery {
+    grid-template-columns: 1fr;
+  }
+}

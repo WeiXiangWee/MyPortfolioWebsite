@@ -40,3 +40,11 @@
 .blink-colon {
   animation: blink 1s steps(1) infinite;
 }
+
+/* ---------- Phones ---------- */
+@media (max-width: 720px) {
+  .toast {
+    max-width: calc(100vw - 2 * var(--space-4));
+    white-space: normal;
+  }
+}

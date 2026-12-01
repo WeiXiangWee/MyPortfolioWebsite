@@ -131,8 +131,11 @@ export default function App() {
   // ---------- Opening → Home: "Explore the desk" ----------
   const [explored, setExplored] = useState(false);
   const [pinging, setPinging] = useState(false);
+  // On phones hello.txt is a panel at the bottom that can be folded away to see the whole room
+  const [introFolded, setIntroFolded] = useState(false);
   const explore = useCallback(() => {
     setExplored(true);
+    setIntroFolded(true); // phones: fold hello.txt away so the room is in view (no effect on desktop)
     setPinging(true);
     play('click');
     setTimeout(() => setPinging(false), 2400);
@@ -236,9 +239,16 @@ export default function App() {
           onActivate={onActivate}
           onHoverSound={() => play('hover')}
           interactive={booted && !anyWindow}
+          introOpen={!anyWindow && !introFolded}
         />
 
-        <IntroPanel hidden={anyWindow} onExplore={explore} onToast={showToast} />
+        <IntroPanel
+          hidden={anyWindow}
+          folded={introFolded}
+          onToggleFold={() => setIntroFolded((f) => !f)}
+          onExplore={explore}
+          onToast={showToast}
+        />
 
         {phase !== 'closed' && <div className="scrim" data-phase={phase} onClick={closeWindow} />}
         {shownKey && phase !== 'closed' && (

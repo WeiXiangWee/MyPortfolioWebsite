@@ -5,13 +5,31 @@ import { ResumeButton } from './ResumeButton.jsx';
 import './IntroPanel.css';
 
 /** Home: short intro that's readable in ~3 seconds, plus a text "map" of the desk. */
-export function IntroPanel({ hidden, onExplore, onToast }) {
+export function IntroPanel({ hidden, folded, onToggleFold, onExplore, onToast }) {
   return (
-    <section id="intro" className="intro" aria-labelledby="intro-name" data-hidden={hidden} inert={hidden ? true : undefined} tabIndex={-1}>
-      <div className="intro__bar" aria-hidden="true">
-        hello.txt
+    <section
+      id="intro"
+      className="intro"
+      aria-labelledby="intro-name"
+      data-hidden={hidden}
+      data-folded={folded}
+      inert={hidden ? true : undefined}
+      tabIndex={-1}
+    >
+      <div className="intro__bar">
+        <span aria-hidden="true">hello.txt</span>
+        {/* phones only: fold the panel down to see the room, or open it again */}
+        <button
+          type="button"
+          className="intro__fold"
+          aria-expanded={!folded}
+          aria-controls="intro-body"
+          onClick={onToggleFold}
+        >
+          {folded ? 'Show intro ▲' : 'Hide ▼'}
+        </button>
       </div>
-      <div className="intro__body">
+      <div className="intro__body" id="intro-body">
         <p className="pixel-label">Hi, I'm</p>
         <h1 id="intro-name" className="intro__name">
           {profile.name}

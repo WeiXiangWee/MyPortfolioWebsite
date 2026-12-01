@@ -207,3 +207,27 @@
     animation: none;
   }
 }
+
+/* ---------- Phones ---------- */
+@media (max-width: 720px) {
+  .lightbox {
+    padding: var(--space-7) var(--space-3);
+  }
+  .lightbox__img {
+    max-height: calc(100dvh - 9rem);
+  }
+  .lightbox__arrow {
+    top: auto;
+    bottom: var(--space-4);
+    translate: none;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .lightbox__arrow:active {
+    translate: 2px 2px;
+  }
+  .lightbox__close {
+    top: var(--space-3);
+    right: var(--space-3);
+  }
+}

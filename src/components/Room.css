@@ -539,3 +539,10 @@
     translate: 0 8px;
   }
 }
+
+/* ---------- Phones: hello.txt has its own "Explore the desk" button ---------- */
+@media (max-width: 720px) {
+  .room-prompt {
+    display: none;
+  }
+}

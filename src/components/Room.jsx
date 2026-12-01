@@ -40,8 +40,13 @@ function project([x, y, z]) {
 }
 
 /** Camera position: the whole room fitted beside the intro panel, or zoomed into one object. */
-function computeCamera(size, zoomObject) {
+const PHONE_MAX = 720; // keep in sync with the phone @media queries in the CSS
+const PHONE_SHEET = 0.5; // on phones hello.txt sits at the bottom and takes up to half the height
+const PHONE_SHEET_FOLDED = 56; // its folded title bar (px, incl. gap)
+
+function computeCamera(size, zoomObject, introOpen) {
   const { w, h } = size;
+  if (w <= PHONE_MAX) return computePhoneCamera(size, zoomObject, introOpen);
   const availW = Math.max(200, w - INTRO_SPACE - 24);
   const availH = Math.max(200, h - 48);
   const [fx, fy] = project(ROOM_FOCUS);
@@ -57,6 +62,24 @@ function computeCamera(size, zoomObject) {
   const windowWidth = Math.min(736, w * 0.56); // same as --window-w: min(46rem, 56vw)
   const freeW = w - windowWidth - 24;
   return { k: kHome * ZOOM, focus: SCENE3D.groups[zoomObject].center, sx: Math.max(freeW / 2, 160), sy: h / 2, bottom: h };
+}
+
+/** Phones: the room fills the width, in the space above the hello.txt panel; windows cover the screen. */
+function computePhoneCamera({ w, h }, zoomObject, introOpen) {
+  const roomH = introOpen ? h * (1 - PHONE_SHEET) : h - PHONE_SHEET_FOLDED;
+  const availW = Math.max(160, w - 16);
+  const availH = Math.max(160, roomH - 24);
+  const [fx, fy] = project(ROOM_FOCUS);
+  const pts = ROOM_CORNERS.map((c) => project(c)).map(([x, y]) => [x - fx, y - fy]);
+  const minX = Math.min(...pts.map((p) => p[0])), maxX = Math.max(...pts.map((p) => p[0]));
+  const minY = Math.min(...pts.map((p) => p[1])), maxY = Math.max(...pts.map((p) => p[1]));
+  const kHome = Math.min(availW / (maxX - minX), availH / (maxY - minY)) * 0.96;
+  if (!zoomObject) {
+    const sx = w / 2 - (kHome * (minX + maxX)) / 2;
+    const sy = roomH / 2 - (kHome * (minY + maxY)) / 2;
+    return { k: kHome, focus: ROOM_FOCUS, sx, sy, bottom: sy + kHome * maxY };
+  }
+  return { k: kHome * ZOOM, focus: SCENE3D.groups[zoomObject].center, sx: w / 2, sy: h / 2, bottom: h };
 }
 
 /** Screen reader label for each clickable object. */
@@ -212,6 +235,7 @@ export function Room({
   onActivate,
   onHoverSound,
   interactive,
+  introOpen = true,
 }) {
   const stageRef = useRef(null);
   const cameraRef = useRef(null);
@@ -229,7 +253,7 @@ export function Room({
     return () => ro.disconnect();
   }, []);
 
-  const cam = computeCamera(size, zoomObject);
+  const cam = computeCamera(size, zoomObject, introOpen);
 
   // ---- Drag to rotate: hold the mouse button and drag to turn the room ----
   const angle = useRef({ ...REST });

@@ -115,7 +115,7 @@ export const projects = [
       { src: "/projects/wx-workbench-projects.jpg", caption: "A section window: Projects", alt: "The Projects window open beside the zoomed-in room, with category filters and project cards" },
     ],
     github: "https://github.com/WeiXiangWee/MyPortfolioWebsite",
-    demo: "[LIVE DEMO LINK]",
+    demo: "https://my-portfolio-website-theta-flame.vercel.app/",
   },
   {
     id: "game-library",
